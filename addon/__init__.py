@@ -4,6 +4,13 @@ import json
 from aqt import mw, gui_hooks
 from aqt.qt import QAction
 
+try:
+    from . import pro  # present only in MCAT Review Pro
+except ModuleNotFoundError as error:
+    if error.name != __name__ + '.pro':
+        raise
+    pro = None
+
 root = Path(__file__).parent
 css = (root / 'review.css').read_text(encoding='utf8')
 js = (root / 'review.js').read_text(encoding='utf8')
@@ -27,7 +34,8 @@ def prepare(html, card, kind):
     if not action.isChecked() or kind not in ("reviewQuestion", "reviewAnswer"):
         return html
     serial += 1
-    return f'<style>{css}</style><div class="mc-source" data-turn="{serial}">{html}</div>'
+    extra = pro.css if pro else ''
+    return f'<style>{css}{extra}</style><div class="mc-source" data-turn="{serial}">{html}</div>'
 
 def render(card, answer):
     if not action.isChecked():
@@ -39,7 +47,10 @@ def render(card, answer):
                    passage=fields.get("passage", ""),
                    minutes=config.get("section_minutes", 95),
                    block=config.get("block_size", 59))
-    mw.web.eval('(' + js + ')(' + json.dumps(options) + ');')
+    if pro:
+        options.update(pro.options(card, config))
+    boot = '(' + pro.js + ')();' if pro else ''
+    mw.web.eval(boot + '(' + js + ')(' + json.dumps(options) + ');')
 
 gui_hooks.card_will_show.append(prepare)
 gui_hooks.reviewer_did_show_question.append(lambda card: render(card, False))

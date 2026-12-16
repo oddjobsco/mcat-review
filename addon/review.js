@@ -9,7 +9,7 @@ function mount(opts) {
     if(!src){if(performance.now()-start<10000)requestAnimationFrame(attach);return}
     const state=window.oddExam ||= {cards:[]}
     let item=state.cards[state.cards.length-1]
-    if(!item||item.id!==opts.id){item={id:opts.id,flag:false,choice:'',offset:0};state.cards.push(item)}
+    if(!item||item.id!==opts.id){item={id:opts.id,flag:!!opts.flagged,choice:'',offset:0};state.cards.push(item)}
     const index=state.cards.length
     // Blocks work like an exam section: a fixed number of questions on one clock.
     const size=Math.max(1,opts.block|0||59),limit=Math.max(1,+opts.minutes||95)*60000
@@ -19,13 +19,16 @@ function mount(opts) {
     if(opts.answer)item.seen=true
     const app=document.createElement('div')
     app.id='mc-app'
+    if(opts.skin)app.classList.add('mc-skin-'+String(opts.skin).replace(/[^a-z]/g,''))
     app.innerHTML=`
-    <header class="mc-row mc-top"><span class="mc-title">Medical College Admission Test - <span class="mc-brand">ODD JOBS</span><span class="mc-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><span class="mc-push mc-meta"><span class="mc-clock"></span><span>${pos} of ${size}</span></span></header>
+    <header class="mc-row mc-top"><span class="mc-title">Medical College Admission Test - <span class="mc-brand">ODD JOBS</span><span class="mc-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><span class="mc-push mc-meta"><span class="mc-clock"></span><span class="mc-count">${pos} of ${size}</span></span></header>
     <div class="mc-row mc-tools"><button data-mode="mc-mark"><span style="background:#ffef00;border:1px solid white">　</span> ▾ <u>H</u>ighlight</button><button data-mode="mc-cut">✐ <u>S</u>trikethrough</button><button class="mc-ptab">⚛ Periodic <u>T</u>able</button><button class="mc-flag mc-push">⚐　<u>F</u>lag for Review</button></div>
     <div class="mc-row mc-pause"><button>Pause</button></div>
     <div class="mc-work"><section class="mc-pane mc-left"></section><section class="mc-pane mc-right"><b>Question ${pos}</b><div class="mc-question"></div></section></div>
     <footer class="mc-row mc-bottom"><button class="mc-review"><u>R</u>eview Screen</button><span class="mc-push"></span>${opts.answer?['Again','Hard','Good','Easy'].map((x,i)=>'<button data-cmd="ease'+(i+1)+'">'+x+'</button>').join(''):'<button data-cmd="ans" title="Show answer"><u>N</u>ext ➜</button>'}</footer>
     <section class="mc-cover" hidden></section>`
+    // Extensions (such as Pro) listen for these events; nothing happens without one.
+    const emit=(name,detail)=>document.dispatchEvent(new CustomEvent(name,{detail}))
     const get=s=>app.querySelector(s),left=get('.mc-left'),q=get('.mc-question'),cover=get('.mc-cover')
     const passage=src.querySelector('[data-passage],.mcat-passage')
     if(passage)left.append(passage)
@@ -63,7 +66,7 @@ function mount(opts) {
     }
     const flag=get('.mc-flag')
     const showFlag=()=>flag.setAttribute('aria-pressed',String(item.flag))
-    flag.onclick=()=>{item.flag=!item.flag;showFlag()}
+    flag.onclick=()=>{item.flag=!item.flag;showFlag();emit('mc-flag',{item,opts})}
     showFlag()
     function dialog(pause){
       cover.hidden=false
@@ -134,6 +137,7 @@ function mount(opts) {
           const mark=document.createElement('span');mark.className=btn.dataset.mode;r.surroundContents(mark)
         }
         if(area===left)item.passageMarks=left.innerHTML
+        emit('mc-mark',{area,part:area===left?'passage':opts.answer?'back':'front',opts})
         sel.removeAllRanges()
       }
     }
@@ -143,10 +147,11 @@ function mount(opts) {
       if(!el)return
       const st=window.oddExam,used=st.used+(st.paused?0:Date.now()-st.t0),left=Math.max(0,st.limit-used)
       const t=Math.ceil(left/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=t%60
-      el.textContent='Time Remaining: '+(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(sec).padStart(2,'0')
+      el.textContent=(st.label||'Time Remaining')+': '+(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(sec).padStart(2,'0')
       el.classList.toggle('mc-low',left<300000)
     }
     state.limit=limit
+    state.label=opts.clockLabel||''
     tick()
     if(!window.mcClock)window.mcClock=setInterval(tick,1000)
     // Exam-style Alt shortcuts, installed once; they act on whichever card is mounted.
@@ -163,6 +168,7 @@ function mount(opts) {
         if(btn){e.preventDefault();e.stopPropagation();btn.click()}
       },true)
     }
+    emit('mc-mount',{app,item,opts,left,q})
     const input=q.querySelector('#typeans')
     if(input&&input.tagName==='INPUT')input.focus()
     else if(opts.answer)requestAnimationFrame(()=>q.querySelector('#answer')?.scrollIntoView({block:'nearest'}))
