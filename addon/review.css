@@ -1,0 +1,57 @@
+body{margin:0!important;overflow:hidden!important;background:#006da6!important}
+#mc-app{--blue:#006ca5;position:fixed;inset:0;display:flex;flex-direction:column;background:var(--blue);color:white;text-align:left;font:clamp(10.5px,1.42vw,18px)/1.15 Arial,sans-serif;z-index:1000;letter-spacing:normal;color-scheme:light}
+#mc-app *{box-sizing:border-box}
+#mc-app .mc-row{display:flex;align-items:center;padding:0 .6em;flex:none}
+#mc-app button{background:none;color:inherit;font:inherit;border:none;cursor:pointer;padding:.18em .36em;border-radius:0;box-shadow:none;margin:0}
+#mc-app button:hover,#mc-app button:focus-visible{background:#ffffff38;outline:1px solid white}
+#mc-app .mc-top{border-block:2px solid white;min-height:2.65em;font-weight:bold}
+#mc-app .mc-title{font-size:1.21em}
+#mc-app .mc-brand{letter-spacing:.04em}
+#mc-app .mc-dots{display:inline-flex;gap:.16em;margin-left:.45em;vertical-align:.05em}
+#mc-app .mc-dots i{display:block;width:.48em;height:.48em;box-shadow:0 0 0 1px #fff}
+#mc-app .mc-dots i:nth-child(1){background:#ef6a2c}#mc-app .mc-dots i:nth-child(2){background:#f49bbe}#mc-app .mc-dots i:nth-child(3){background:#5a78d1}#mc-app .mc-dots i:nth-child(4){background:#9fbf8f}
+#mc-app .mc-dots i:nth-child(5){background:#f2cf5b;transform:translate(.12em,-.22em) rotate(16deg)}
+#mc-app .mc-tools{background:#7daedd;min-height:1.75em;border-bottom:1px solid white;font-weight:bold}
+#mc-app .mc-pause{background:#a7a7a7;justify-content:center;min-height:1.7em}
+#mc-app .mc-pause button{background:#f6f6f6;color:black;padding:0 .35em;border:1px outset #ddd}
+#mc-app .mc-work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em;margin:0 .68em;min-height:0;flex:1}
+#mc-app .mc-pane{background:white;color:#080808;overflow:auto;min-width:0;padding:.75em;scrollbar-gutter:stable;overflow-wrap:anywhere}
+#mc-app .mc-right{padding:2em .8em}
+#mc-app .mc-solo{grid-template-columns:minmax(0,1fr)}
+#mc-app .mc-solo .mc-left{display:none}
+#mc-app .mc-solo .mc-right{padding:2em 1.6em}
+#mc-app .mc-question{margin:1.45em 0 0 1.75em}
+#mc-app .mc-pane p{margin:0 0 .85em}
+#mc-app .mc-left p{text-indent:1.35em}
+#mc-app .mc-left ul{padding-left:2.35em}
+#mc-app li{margin-bottom:1em}
+#mc-app .mc-opt{display:flex;margin:1.25em 0;align-items:baseline;cursor:pointer;gap:.32em}
+#mc-app input[type=radio]{font-size:inherit;width:.8em;height:.8em;margin:0 .1em 0 .45em;flex:none;accent-color:#006ca5}
+#mc-app .mc-bottom{min-height:2.1em;font-weight:bold;gap:.3em}
+#mc-app .mc-bottom button{border-left:1px solid #fff9;font-size:1.05em}
+#mc-app .mc-bottom button:first-child{border-left:none;border-right:1px solid #fff9}
+#mc-app .mc-push{margin-left:auto}
+#mc-app .mc-cover{position:absolute;inset:0;background:white;color:black;overflow:auto;display:flex;flex-direction:column}
+#mc-app .mc-cover-bar{margin:0;background:var(--blue);color:white;font-size:1.21em;padding:.7em .6em;border-bottom:2px solid white;flex:none}
+#mc-app .mc-cover-body{padding:1.4em 2em}
+#mc-app .mc-cover-body p{margin:0 0 1em;color:#333}
+#mc-app .mc-table{border-collapse:collapse;width:100%;max-width:46em;margin-bottom:1.2em}
+#mc-app .mc-table th{background:#7daedd;color:#111;text-align:left;padding:.45em .8em;border:1px solid #9bb7d4}
+#mc-app .mc-table td{padding:.45em .8em;border:1px solid #d3d3d3}
+#mc-app .mc-table tbody tr:nth-child(even) td{background:#f3f6fa}
+#mc-app .mc-table tr.mc-current td{background:#fff6b8;font-weight:bold}
+#mc-app .mc-cover button{background:var(--blue);color:white;padding:.5em 1em;margin:0}
+#mc-app .mc-cover[hidden]{display:none}
+#mc-app .mc-flag[aria-pressed=true]{color:#102642;background:#ffdd58}
+#mc-app .mc-mark{background:#ffef00;color:black}
+#mc-app .mc-cut{text-decoration:line-through}
+#mc-app .cloze{color:#006ca5}
+#mc-app img{max-width:100%;height:auto}
+#mc-app #answer{margin:1.3em 0}
+@media(max-width:620px){#mc-app .mc-title{font-size:.9em}#mc-app .mc-question{margin-left:.4em}#mc-app .mc-bottom{gap:0;font-size:.88em}}
+#mc-app .mc-opt b{white-space:nowrap;flex:none}
+#mc-app .mc-opt span{min-width:0}
+#mc-app .mc-pane{line-height:1.08}
+#mc-app .mc-top{min-height:2.85em}
+#mc-app .mc-tools{min-height:1.85em}
+#mc-app .mc-tools button{font-weight:500}
