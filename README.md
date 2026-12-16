@@ -20,6 +20,10 @@ Install from AnkiWeb, or download `MCAT-Review.ankiaddon` from Releases and open
 
 The add-on source is in `addon/`.
 
+## License
+
+Free for personal study, schools and other noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE). No commercial use.
+
 MCAT Review is an independent study tool. It is not affiliated with or endorsed by the Association of American Medical Colleges. MCAT is a registered trademark of the AAMC.
 
 Job 002 from [Odd Jobs](https://github.com/oddjobsco). We got a little carried away.
