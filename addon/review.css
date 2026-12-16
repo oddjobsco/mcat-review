@@ -55,3 +55,12 @@ body{margin:0!important;overflow:hidden!important;background:#006da6!important}
 #mc-app .mc-top{min-height:2.85em}
 #mc-app .mc-tools{min-height:1.85em}
 #mc-app .mc-tools button{font-weight:500}
+#mc-app .mc-meta{display:flex;flex-direction:column;align-items:flex-end;font-size:.86em;line-height:1.25;padding:.2em 0}
+#mc-app .mc-clock.mc-low{background:#ffdd58;color:#102642;padding:0 .3em}
+#mc-app .mc-pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,auto) .7em repeat(2,auto);gap:2px;max-width:56em;margin:0 auto}
+#mc-app .mc-el{border:1px solid #9bb7d4;background:#f3f6fa;text-align:center;padding:.1em 0;line-height:1.05;min-width:0}
+#mc-app .mc-el b{display:block;font-size:.88em}
+#mc-app .mc-el small{display:block;font-size:.52em;color:#333}
+#mc-app .mc-pt-bar{display:flex;align-items:center;justify-content:space-between}
+#mc-app .mc-pt-bar button{font-size:.8em;border:1px solid #fff9;padding:.2em .8em}
+#mc-app .mc-pt-bar+.mc-cover-body{padding:.8em 1.2em}

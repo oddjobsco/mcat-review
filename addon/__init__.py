@@ -34,8 +34,11 @@ def render(card, answer):
         return
     note = card.note()
     fields = {k.lower(): note[k] for k in note.keys()}
+    config = mw.addonManager.getConfig(__name__) or {}
     options = dict(turn=serial, id=str(card.id), answer=answer,
-                   passage=fields.get("passage", ""))
+                   passage=fields.get("passage", ""),
+                   minutes=config.get("section_minutes", 95),
+                   block=config.get("block_size", 59))
     mw.web.eval('(' + js + ')(' + json.dumps(options) + ');')
 
 gui_hooks.card_will_show.append(prepare)

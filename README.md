@@ -5,6 +5,8 @@
 Your Anki deck, on the real MCAT exam screen. Cloze and basic cards work as they are.
 
 - Exam-style blue chrome, Highlight, Strikethrough, Flag for Review, Review Screen and Pause
+- Section clock and question counter (59 questions in 95 minutes by default, adjustable)
+- Periodic table pop-up
 - Discrete cards fill the screen; cards with a passage split into passage and question panes
 - Anki still does all the grading and scheduling
 
@@ -16,7 +18,7 @@ Install from AnkiWeb, or download `MCAT-Review.ankiaddon` from Releases and open
 
 ## Keyboard
 
-`Alt+H` highlight, `Alt+S` strikethrough, `Alt+F` flag, `Alt+R` review screen, `Alt+N` next, `Esc` close a screen. `1` to `4` grade as usual.
+`Alt+H` highlight, `Alt+S` strikethrough, `Alt+F` flag, `Alt+R` review screen, `Alt+T` periodic table, `Alt+N` next, `Esc` close a screen. `1` to `4` grade as usual.
 
 The add-on source is in `addon/`.
 
