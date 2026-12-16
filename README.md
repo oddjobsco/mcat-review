@@ -26,4 +26,4 @@ Free for personal study, schools and other noncommercial use under the [PolyForm
 
 MCAT Review is an independent study tool. It is not affiliated with or endorsed by the Association of American Medical Colleges. MCAT is a registered trademark of the AAMC.
 
-Job 002 from [Odd Jobs](https://github.com/oddjobsco). We got a little carried away.
+Job 001 from [Odd Jobs](https://github.com/oddjobsco). We got a little carried away.
